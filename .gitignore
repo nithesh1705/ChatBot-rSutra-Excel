@@ -1,0 +1,36 @@
+# General
+.DS_Store
+.thumbs.db
+*~
+*.log
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Backend (Python/Flask)
+Backend/__pycache__/
+Backend/*.py[cod]
+Backend/*$py.class
+Backend/venv/
+Backend/env/
+Backend/.env
+Backend/instance/
+Backend/.pytest_cache/
+
+# Frontend (Node/React)
+Frontend/node_modules/
+Frontend/dist/
+Frontend/build/
+Frontend/.env.local
+Frontend/.env.development.local
+Frontend/.env.test.local
+Frontend/.env.production.local
+Frontend/npm-debug.log*
+Frontend/yarn-debug.log*
+Frontend/yarn-error.log*
+
+# OS specific
+Desktop.ini
