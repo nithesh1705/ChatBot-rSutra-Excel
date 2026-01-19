@@ -1,36 +1,24 @@
-# General
-.DS_Store
-.thumbs.db
-*~
+# Logs
+logs
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
-# Editors
-.vscode/
-.idea/
-*.swp
-*.swo
+node_modules
+dist
+dist-ssr
+*.local
 
-# Backend (Python/Flask)
-Backend/__pycache__/
-Backend/*.py[cod]
-Backend/*$py.class
-Backend/venv/
-Backend/env/
-Backend/.env
-Backend/instance/
-Backend/.pytest_cache/
-
-# Frontend (Node/React)
-Frontend/node_modules/
-Frontend/dist/
-Frontend/build/
-Frontend/.env.local
-Frontend/.env.development.local
-Frontend/.env.test.local
-Frontend/.env.production.local
-Frontend/npm-debug.log*
-Frontend/yarn-debug.log*
-Frontend/yarn-error.log*
-
-# OS specific
-Desktop.ini
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

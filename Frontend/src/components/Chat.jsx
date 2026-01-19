@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import axios from 'axios';
-import { Send, Bot, User, Loader2, Sparkles } from 'lucide-react';
+import { Send, Bot, User, Loader2, Sparkles, RefreshCw } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Chat = () => {
@@ -19,6 +19,13 @@ const Chat = () => {
         scrollToBottom();
     }, [messages]);
 
+    const refreshChat = () => {
+        setMessages([
+            { id: 1, text: "Hello! I'm your Data Assistant. Ask me anything about the sales data.", sender: 'bot' }
+        ]);
+        setInput('');
+    };
+
     const sendMessage = async (e) => {
         e.preventDefault();
         if (!input.trim()) return;
@@ -29,8 +36,8 @@ const Chat = () => {
         setLoading(true);
 
         try {
-            // Replace with your actual backend URL
-            const response = await axios.post('http://127.0.0.1:5000/chat', { question: input });
+            // Use relative path for production compatibility
+            const response = await axios.post('/chat', { question: input });
 
             const botMessage = {
                 id: Date.now() + 1,
@@ -119,6 +126,15 @@ const Chat = () => {
             {/* Input Area */}
             <div className="p-4 bg-gray-900/80 backdrop-blur-md border-t border-gray-700">
                 <form onSubmit={sendMessage} className="max-w-4xl mx-auto relative flex items-center gap-2">
+                    <button
+                        type="button"
+                        onClick={refreshChat}
+                        className="p-4 bg-gray-800 text-gray-400 hover:text-white hover:bg-gray-700 
+                                   border border-gray-700 rounded-xl transition-all shadow-md group"
+                        title="Reset Chat"
+                    >
+                        <RefreshCw size={20} className="group-hover:rotate-180 transition-transform duration-500" />
+                    </button>
                     <input
                         type="text"
                         value={input}
